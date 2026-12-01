@@ -52,6 +52,15 @@ subprojects {
                     password = System.getenv("LEAVES_PASSWORD")
                 }
             }
+
+            // Cherries start - local staging repo copied to GitHub Pages by CI
+            val cherriesMavenRepo = providers.gradleProperty("cherriesMavenRepo").orNull
+            if (cherriesMavenRepo != null) {
+                maven(cherriesMavenRepo) {
+                    name = "cherries"
+                }
+            }
+            // Cherries end
         }
     }
 }

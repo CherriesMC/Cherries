@@ -32,7 +32,21 @@ Cherries 使用与 Paper、Leaves 相同的 leavesclip（paperclip 分叉）分�
 
 运行时 API 与 Leaves 源码兼容，Java 包名没有改动，因此现有的 Leaves、Paper、Bukkit 插件无需重新编译即可继续使用。
 
-Cherries 的 Maven 发布尚未上线。上线前请自行构建服务端/API，并使用生成的 `leaves-api` jar。
+Maven 快照：
+
+```kotlin
+repositories {
+    maven("https://cherriesmc.github.io/maven/")
+    maven("https://repo.papermc.io/repository/maven-public/")
+    mavenCentral()
+}
+
+dependencies {
+    compileOnly("org.endlessmc.cherries:leaves-api:1.21.8-R0.1-SNAPSHOT")
+}
+```
+
+快照由 `cherries/1.21.8` 分支发布。
 
 ## 自行构建
 

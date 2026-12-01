@@ -38,8 +38,21 @@ The runtime API is source-compatible with Leaves. The Java packages are not
 renamed, so existing Leaves, Paper and Bukkit plugins keep working without
 recompilation.
 
-Maven publishing for Cherries is not available yet. Until it is, build the
-server/API locally and use the produced `leaves-api` jar.
+Maven snapshots:
+
+```kotlin
+repositories {
+    maven("https://cherriesmc.github.io/maven/")
+    maven("https://repo.papermc.io/repository/maven-public/")
+    mavenCentral()
+}
+
+dependencies {
+    compileOnly("org.endlessmc.cherries:leaves-api:1.21.8-R0.1-SNAPSHOT")
+}
+```
+
+Snapshots are published from the `cherries/1.21.8` branch.
 
 ## Building
 

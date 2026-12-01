@@ -5,7 +5,6 @@ on:
     branches: [ cherries/1.21.8 ]
     tags:
       - 'v*'
-      - 'cherries-*'
   workflow_dispatch:
 
 permissions:
@@ -16,12 +15,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           fetch-depth: 0
 
       - name: Set up JDK 21
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           java-version: "21"
           distribution: "temurin"
@@ -38,7 +37,23 @@ jobs:
           git config --global user.name "Cherries CI"
 
       - name: Set build number
-        run: echo "BUILD_NUMBER=${GITHUB_RUN_NUMBER}" >> "$GITHUB_ENV"
+        run: |
+          if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
+            BUILD_NUMBER="${GITHUB_REF#refs/tags/v}"
+            BUILD_NUMBER="${BUILD_NUMBER##*-}"
+          else
+            BUILD_NUMBER="${GITHUB_RUN_NUMBER}"
+          fi
+          if ! [[ "${BUILD_NUMBER}" =~ ^[0-9]+$ ]]; then
+            echo "Invalid build number from ${GITHUB_REF}: ${BUILD_NUMBER}" >&2
+            exit 1
+          fi
+          echo "BUILD_NUMBER=${BUILD_NUMBER}" >> "$GITHUB_ENV"
+
+      - name: Verify bundled AcceleratedRecoiling
+        run: |
+          cd leaves-server/src/main/resources/META-INF/cherries/plugins
+          sha256sum -c AcceleratedRecoiling.sha256
 
       - name: Apply patches
         run: ./gradlew applyAllPatches
@@ -57,6 +72,21 @@ jobs:
           test -f "$SRC"
           cp "$SRC" "$JAR"
           echo "JAR=$JAR" >> "$GITHUB_ENV"
+
+      - name: Publish API to staging
+        if: github.repository == 'CherriesMC/Cherries'
+        run: ./gradlew :leaves-api:publishMavenPublicationToCherriesRepository "-PcherriesMavenRepo=file://${GITHUB_WORKSPACE}/build/cherries-maven"
+
+      - name: Deploy Maven to GitHub Pages
+        if: github.repository == 'CherriesMC/Cherries'
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          personal_token: ${{ secrets.MAVEN_DEPLOY_TOKEN }}
+          external_repository: CherriesMC/maven
+          publish_branch: gh-pages
+          publish_dir: ./build/cherries-maven
+          keep_files: true
+          commit_message: "Publish ${{ env.JAR }}"
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
