@@ -4,7 +4,7 @@ import java.util.Locale
 
 plugins {
     java
-    id("org.leavesmc.leavesweight.patcher") version "2.0.0-SNAPSHOT"
+    id("org.endlessmc.cherries.weight.patcher") version "2.0.0-cherries.1"
 }
 
 subprojects {
@@ -20,9 +20,7 @@ subprojects {
     repositories {
         mavenCentral()
         maven("https://repo.papermc.io/repository/maven-public/")
-        maven("https://repo.leavesmc.org/releases") {
-            content { onlyForConfigurations("leavesclip") }
-        }
+        maven("https://cherriesmc.github.io/maven/")
     }
 
     tasks.withType<AbstractArchiveTask>().configureEach {
@@ -45,14 +43,6 @@ subprojects {
 
     extensions.configure<PublishingExtension> {
         repositories {
-            maven("https://repo.leavesmc.org/snapshots") {
-                name = "leaves"
-                credentials(PasswordCredentials::class) {
-                    username = System.getenv("LEAVES_USERNAME")
-                    password = System.getenv("LEAVES_PASSWORD")
-                }
-            }
-
             // Cherries start - local staging repo copied to GitHub Pages by CI
             val cherriesMavenRepo = providers.gradleProperty("cherriesMavenRepo").orNull
             if (cherriesMavenRepo != null) {

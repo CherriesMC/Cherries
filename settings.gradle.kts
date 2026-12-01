@@ -1,7 +1,7 @@
 pluginManagement {
     repositories {
         gradlePluginPortal()
-        maven("https://repo.leavesmc.org/snapshots/")
+        maven("https://cherriesmc.github.io/maven/")
         maven("https://repo.papermc.io/repository/maven-public/")
     }
 }
