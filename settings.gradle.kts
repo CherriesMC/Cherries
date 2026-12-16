@@ -1,7 +1,7 @@
 pluginManagement {
     repositories {
         gradlePluginPortal()
-        maven("https://cherriesmc.github.io/maven/")
+        maven("https://hub.eventuath.com/CherriesMC/maven/raw/branch/gh-pages/")
         maven("https://repo.papermc.io/repository/maven-public/")
     }
 }

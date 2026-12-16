@@ -10,6 +10,10 @@ Cherries
 > Cherries is a hard fork of [Leaves](https://github.com/LeavesMC/Leaves), which is a fork of [Paper](https://github.com/PaperMC/Paper).
 >
 > CherriesMC is maintained by the EndlessMC server team.
+>
+> **Primary repository:** <https://hub.eventuath.com/CherriesMC/Cherries>
+> **Maven:** <https://hub.eventuath.com/CherriesMC/maven/raw/branch/gh-pages/>
+> GitHub is a push mirror of the Gitea repository.
 
 ## What this fork changes
 
@@ -28,7 +32,7 @@ instead of merged wholesale.
 Cherries uses the same leavesclip (paperclip fork) distribution system as Paper
 and Leaves.
 
-Download the latest build from the [releases page](https://github.com/CherriesMC/Cherries/releases).
+Download the latest build from the [releases page](https://hub.eventuath.com/CherriesMC/Cherries/releases).
 
 You can also [build it yourself](#building).
 
@@ -42,7 +46,7 @@ Maven snapshots:
 
 ```kotlin
 repositories {
-    maven("https://cherriesmc.github.io/maven/")
+    maven("https://hub.eventuath.com/CherriesMC/maven/raw/branch/gh-pages/")
     maven("https://repo.papermc.io/repository/maven-public/")
     mavenCentral()
 }

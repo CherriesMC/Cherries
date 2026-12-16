@@ -10,6 +10,10 @@ Cherries
 > Cherries 是 [Leaves](https://github.com/LeavesMC/Leaves) 的硬分叉，Leaves 又是 [Paper](https://github.com/PaperMC/Paper) 的分叉。
 >
 > CherriesMC 由 EndlessMC 服务器团队管理维护。
+>
+> **主仓库：** <https://hub.eventuath.com/CherriesMC/Cherries>
+> **Maven：** <https://hub.eventuath.com/CherriesMC/maven/raw/branch/gh-pages/>
+> GitHub 是 Gitea 仓库的 push mirror。
 
 ## 这个分叉做了什么
 
@@ -24,7 +28,7 @@ Cherries
 
 Cherries 使用与 Paper、Leaves 相同的 leavesclip（paperclip 分叉）分发方式。
 
-请从 [Releases](https://github.com/CherriesMC/Cherries/releases) 下载最新构建。
+请从 [Releases](https://hub.eventuath.com/CherriesMC/Cherries/releases) 下载最新构建。
 
 也可以通过 [自行构建](#自行构建) 生成。
 
@@ -36,7 +40,7 @@ Maven 快照：
 
 ```kotlin
 repositories {
-    maven("https://cherriesmc.github.io/maven/")
+    maven("https://hub.eventuath.com/CherriesMC/maven/raw/branch/gh-pages/")
     maven("https://repo.papermc.io/repository/maven-public/")
     mavenCentral()
 }

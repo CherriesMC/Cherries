@@ -15,7 +15,7 @@
  }
  
  val paperMavenPublicUrl = "https://repo.papermc.io/repository/maven-public/"
-+val cherriesMavenPublicUrl = "https://cherriesmc.github.io/maven/" // Cherries - build change
++val cherriesMavenPublicUrl = "https://hub.eventuath.com/CherriesMC/maven/raw/branch/gh-pages/" // Cherries - build change
  
  dependencies {
      mache("io.papermc:mache:1.21.8+build.2")
