@@ -74,21 +74,6 @@ jobs:
           cp "$SRC" "$JAR"
           echo "JAR=$JAR" >> "$GITHUB_ENV"
 
-      - name: Publish API to staging
-        if: github.repository == 'CherriesMC/Cherries'
-        run: ./gradlew :leaves-api:publishMavenPublicationToCherriesRepository "-PcherriesMavenRepo=file://${GITHUB_WORKSPACE}/build/cherries-maven"
-
-      - name: Deploy Maven to GitHub Pages
-        if: github.repository == 'CherriesMC/Cherries'
-        uses: peaceiris/actions-gh-pages@v4
-        with:
-          personal_token: ${{ secrets.MAVEN_DEPLOY_TOKEN }}
-          external_repository: CherriesMC/maven
-          publish_branch: gh-pages
-          publish_dir: ./build/cherries-maven
-          keep_files: true
-          commit_message: "Publish ${{ env.JAR }}"
-
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
