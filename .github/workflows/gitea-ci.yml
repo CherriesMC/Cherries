@@ -13,9 +13,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
+        env:
+          MAVEN_DEPLOY_TOKEN: ${{ secrets.MAVEN_DEPLOY_TOKEN }}
+        run: |
+          git clone "https://OutHimic:${MAVEN_DEPLOY_TOKEN}@hub.eventuath.com/CherriesMC/Cherries.git" .
+          git checkout "${GITHUB_SHA}"
 
       - name: Set up JDK 21
         uses: actions/setup-java@v4
