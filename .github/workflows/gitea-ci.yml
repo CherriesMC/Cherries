@@ -11,14 +11,26 @@ jobs:
   build:
     if: github.server_url != 'https://github.com'
     runs-on: ubuntu-latest
-    container: cr.eventuath.com/docker.io/library/gradle:8.14.2-jdk21
+    env:
+      JAVA_HOME: /opt/jdk21
     steps:
-      - name: Ensure git and curl
+      - name: Install JDK 21 and Gradle
+        env:
+          GRADLE_VERSION: 8.14.2
         run: |
-          if ! command -v git >/dev/null || ! command -v curl >/dev/null; then
+          set -e
+          if ! command -v curl >/dev/null || ! command -v tar >/dev/null; then
             apt-get update
-            apt-get install -y --no-install-recommends git curl ca-certificates
+            apt-get install -y --no-install-recommends curl tar ca-certificates
           fi
+          curl -fsSL --retry 5 --retry-delay 5 -o /tmp/jdk21.tar.gz "https://mirrors.tuna.tsinghua.edu.cn/Adoptium/21/jdk/x64/linux/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13.1_2.tar.gz"
+          mkdir -p /opt/jdk21
+          tar -xzf /tmp/jdk21.tar.gz -C /opt/jdk21 --strip-components=1
+          curl -fsSL --retry 5 --retry-delay 5 -o /tmp/gradle.zip "https://mirrors.cloud.tencent.com/gradle/gradle-${GRADLE_VERSION}-bin.zip"
+          cd /opt
+          /opt/jdk21/bin/jar xf /tmp/gradle.zip
+          /opt/jdk21/bin/java -version
+          /opt/gradle-${GRADLE_VERSION}/bin/gradle --version | head -n 6
 
       - name: Checkout
         env:
@@ -53,12 +65,12 @@ jobs:
           sha256sum -c AcceleratedRecoiling.sha256
 
       - name: Apply patches
-        run: gradle applyAllPatches --console=plain
+        run: /opt/gradle-8.14.2/bin/gradle applyAllPatches --console=plain
 
       - name: Build server
         env:
           BUILD_NUMBER: ${{ env.BUILD_NUMBER }}
-        run: gradle createMojmapLeavesclipJar --console=plain
+        run: /opt/gradle-8.14.2/bin/gradle createMojmapLeavesclipJar --console=plain
 
       - name: Prepare artifact
         run: |
@@ -74,7 +86,7 @@ jobs:
           echo "Prepared ${JAR}"
 
       - name: Publish API to staging
-        run: gradle :leaves-api:publishMavenPublicationToCherriesRepository "-PcherriesMavenRepo=file://${PWD}/build/cherries-maven" --console=plain
+        run: /opt/gradle-8.14.2/bin/gradle :leaves-api:publishMavenPublicationToCherriesRepository "-PcherriesMavenRepo=file://${PWD}/build/cherries-maven" --console=plain
 
       - name: Push Maven repository
         env:
